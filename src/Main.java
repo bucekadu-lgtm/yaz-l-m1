@@ -1,11 +1,29 @@
-
-
+import java.util.ArrayList;
 void main() {
-    double vize1 = 60.0;
-    double vize2 = 70.0;
-    double finalsinav = 75.0;
-    double ortalama = (vize1 / 4.0) + (vize2 / 4.0) + (finalsinav / 2.0);
-    System.out.println(ortalama);
+    ArrayList<Integer> sayilar = new ArrayList<Integer>();
 
+    sayilar.add(8);
+    sayilar.add(10);
+    sayilar.add(6);
+    sayilar.add(2);
+    sayilar.add(3);
+    sayilar.add(5);
+    sayilar.add(1);
+    sayilar.add(4);
+    sayilar.add(7);
+    sayilar.add(9);
 
+    System.out.println("İlk hali=" + sayilar);
+
+    for (int i = 0; i < 999; i++) {
+        for (int j = 0; j < 9; j++) {
+            if (sayilar.get(j) > sayilar.get(j + 1)) {
+                int t = sayilar.get(j);
+                sayilar.set(j, sayilar.get(j + 1));
+                sayilar.set(j + 1, t);
+            }
+        }
+    }
+
+    System.out.println("Son hali=" + sayilar);
 }
